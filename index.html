@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aditya Lokesh — Software &amp; AI Engineer</title>
+<meta name="description" content="Aditya Lokesh — Computer Engineering student, AI/LLM engineer, and full-stack developer. LeetCode Top 4%, WAM 81.5." />
+
+<!-- Google Font: JetBrains Mono for that IDE feel + Inter for body copy -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Local stylesheet -->
+<link rel="stylesheet" href="style.css" />
+
+<!-- Favicon (inline terminal glyph, no extra file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e1e1e'/%3E%3Ctext x='50%25' y='58%25' font-size='55' text-anchor='middle' fill='%234ec9b0' font-family='monospace'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand">
+      <span class="nav__dot"></span> aditya<span class="accent">.</span>lokesh
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">about</a>
+      <a href="#stats">stats</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact" class="nav__cta">contact</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO / TERMINAL HEADER
+     Content (name, role, socials) is injected by script.js from
+     USER_DATA.profile — see script.js for how to edit it.
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+
+    <div class="terminal" id="terminal">
+      <div class="terminal__titlebar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="terminal__path">aditya@portfolio: ~</span>
+      </div>
+      <div class="terminal__body" id="terminalBody">
+        <!-- Typed lines injected by script.js -->
+      </div>
+    </div>
+
+    <div class="hero__social" id="heroSocial">
+      <!-- Social links injected by script.js -->
+    </div>
+
+    <a href="#stats" class="scroll-cue" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BANNER — the metrics that should hit a recruiter's eye
+     immediately: LeetCode rating, WAM, GPA, etc.
+     Rendered from USER_DATA.stats
+     ============================================================ -->
+<section class="stats" id="stats">
+  <div class="section-inner">
+    <div class="stats__grid" id="statsGrid">
+      <!-- Stat cards injected by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     Rendered from USER_DATA.profile.summary
+     ============================================================ -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <h2 class="section-title"><span class="section-num">01.</span> About</h2>
+    <div class="about__grid">
+      <p class="about__text" id="aboutText"></p>
+      <div class="about__education" id="educationList">
+        <!-- Education cards injected by script.js -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE — vertical timeline
+     Rendered from USER_DATA.experience
+     ============================================================ -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <h2 class="section-title"><span class="section-num">02.</span> Experience</h2>
+    <div class="timeline" id="timeline">
+      <!-- Timeline entries injected by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS — filterable grid
+     Rendered from USER_DATA.projects
+     ============================================================ -->
+<section class="projects" id="projects">
+  <div class="section-inner">
+    <h2 class="section-title"><span class="section-num">03.</span> Projects</h2>
+    <div class="filters" id="filters">
+      <!-- Filter pills injected by script.js -->
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <!-- Project cards injected by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS — categorized skill matrix
+     Rendered from USER_DATA.skills
+     ============================================================ -->
+<section class="skills" id="skills">
+  <div class="section-inner">
+    <h2 class="section-title"><span class="section-num">04.</span> Skills</h2>
+    <div class="skills__grid" id="skillsGrid">
+      <!-- Skill categories injected by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT / FOOTER
+     ============================================================ -->
+<section class="contact" id="contact">
+  <div class="section-inner contact__inner">
+    <h2 class="section-title"><span class="section-num">05.</span> Get In Touch</h2>
+    <p class="contact__text">Always open to discussing AI engineering, systems work, or full-stack builds.</p>
+    <a class="contact__button" id="contactEmail" href="#">Say hello</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="section-inner footer__inner">
+    <span id="footerText"></span>
+    <span class="footer__built">Built with vanilla JS · no framework overhead</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
