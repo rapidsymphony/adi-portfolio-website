@@ -6,18 +6,32 @@
 <title>Aditya Lokesh — Software &amp; AI Engineer</title>
 <meta name="description" content="Aditya Lokesh — Computer Engineering student, AI/LLM engineer, and full-stack developer. LeetCode Top 4%, WAM 81.5." />
 
-<!-- Google Font: JetBrains Mono for that IDE feel + Inter for body copy -->
+<!-- Fonts: Space Grotesk (display) · Inter (body) · JetBrains Mono (code) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-<!-- Local stylesheet -->
 <link rel="stylesheet" href="style.css" />
 
 <!-- Favicon (inline terminal glyph, no extra file needed) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e1e1e'/%3E%3Ctext x='50%25' y='58%25' font-size='55' text-anchor='middle' fill='%234ec9b0' font-family='monospace'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070a13'/%3E%3Ctext x='50%25' y='66%25' font-size='52' text-anchor='middle' fill='%2338e1c8' font-family='monospace'%3E%26gt;_%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
+
+<!-- Ambient background layers (fixed, purely decorative) -->
+<div class="bg" aria-hidden="true">
+  <div class="bg__grid"></div>
+  <div class="bg__aurora bg__aurora--1"></div>
+  <div class="bg__aurora bg__aurora--2"></div>
+  <div class="bg__aurora bg__aurora--3"></div>
+  <div class="bg__noise"></div>
+</div>
+
+<!-- Cursor glow (desktop only, driven by script.js) -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Scroll progress bar -->
+<div class="progress" id="progressBar" aria-hidden="true"></div>
 
 <!-- ============================================================
      NAV
@@ -25,139 +39,216 @@
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a href="#top" class="nav__brand">
-      <span class="nav__dot"></span> aditya<span class="accent">.</span>lokesh
+      <span class="nav__glyph">&gt;_</span>
+      <span class="nav__name">aditya<span class="accent">.</span>lokesh</span>
     </a>
     <nav class="nav__links" id="navLinks">
-      <a href="#about">about</a>
-      <a href="#stats">stats</a>
-      <a href="#experience">experience</a>
-      <a href="#projects">projects</a>
-      <a href="#skills">skills</a>
-      <a href="#contact" class="nav__cta">contact</a>
+      <a href="#about"    data-spy="about"><span class="nav__num">01</span>about</a>
+      <a href="#experience" data-spy="experience"><span class="nav__num">02</span>experience</a>
+      <a href="#projects" data-spy="projects"><span class="nav__num">03</span>projects</a>
+      <a href="#skills"   data-spy="skills"><span class="nav__num">04</span>skills</a>
+      <a href="#breakroom" data-spy="breakroom"><span class="nav__num">05</span>break&nbsp;room</a>
+      <a href="#contact" class="nav__cta magnetic">contact</a>
     </nav>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
 <!-- ============================================================
-     HERO / TERMINAL HEADER
-     Content (name, role, socials) is injected by script.js from
-     USER_DATA.profile — see script.js for how to edit it.
+     HERO — headline + live terminal.
+     Name, role, tagline & socials injected from USER_DATA.profile.
      ============================================================ -->
+<main>
 <section class="hero" id="top">
-  <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__inner">
 
-    <div class="terminal" id="terminal">
+    <div class="hero__copy">
+      <p class="hero__eyebrow reveal" id="heroStatus"></p>
+      <h1 class="hero__title reveal" id="heroTitle"></h1>
+      <h2 class="hero__role reveal" id="heroRole"></h2>
+      <p class="hero__tagline reveal" id="heroTagline"></p>
+      <div class="hero__actions reveal">
+        <a href="#projects" class="btn btn--primary magnetic">View work</a>
+        <a href="#contact" class="btn btn--ghost magnetic" id="heroEmailBtn">Get in touch</a>
+      </div>
+      <div class="hero__social reveal" id="heroSocial"></div>
+    </div>
+
+    <div class="terminal reveal" id="terminal">
       <div class="terminal__titlebar">
         <span class="dot dot--red"></span>
         <span class="dot dot--yellow"></span>
         <span class="dot dot--green"></span>
         <span class="terminal__path">aditya@portfolio: ~</span>
+        <span class="terminal__badge">zsh</span>
       </div>
       <div class="terminal__body" id="terminalBody">
         <!-- Typed lines injected by script.js -->
       </div>
     </div>
 
-    <div class="hero__social" id="heroSocial">
-      <!-- Social links injected by script.js -->
-    </div>
-
-    <a href="#stats" class="scroll-cue" aria-label="Scroll down">
-      <span></span>
-    </a>
   </div>
+
+  <!-- Tech ticker strip -->
+  <div class="ticker reveal" aria-hidden="true">
+    <div class="ticker__track" id="tickerTrack"></div>
+  </div>
+
+  <a href="#stats" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
 <!-- ============================================================
-     STATS BANNER — the metrics that should hit a recruiter's eye
-     immediately: LeetCode rating, WAM, GPA, etc.
-     Rendered from USER_DATA.stats
+     STATS — animated counters. Rendered from USER_DATA.stats
      ============================================================ -->
 <section class="stats" id="stats">
   <div class="section-inner">
-    <div class="stats__grid" id="statsGrid">
-      <!-- Stat cards injected by script.js -->
+    <div class="stats__grid" id="statsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT — summary + education. USER_DATA.profile / .education
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <h2 class="section-title reveal"><span class="section-num">01</span>About<span class="section-line"></span></h2>
+    <div class="about__grid">
+      <div class="about__text reveal" id="aboutText"></div>
+      <div class="about__education" id="educationList"></div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     ABOUT
-     Rendered from USER_DATA.profile.summary
+     EXPERIENCE — timeline. USER_DATA.experience
      ============================================================ -->
-<section class="about" id="about">
+<section class="section" id="experience">
   <div class="section-inner">
-    <h2 class="section-title"><span class="section-num">01.</span> About</h2>
-    <div class="about__grid">
-      <p class="about__text" id="aboutText"></p>
-      <div class="about__education" id="educationList">
-        <!-- Education cards injected by script.js -->
+    <h2 class="section-title reveal"><span class="section-num">02</span>Experience<span class="section-line"></span></h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS — filterable, tilt-on-hover grid. USER_DATA.projects
+     ============================================================ -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <h2 class="section-title reveal"><span class="section-num">03</span>Projects<span class="section-line"></span></h2>
+    <div class="filters reveal" id="filters"></div>
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS — categorized matrix. USER_DATA.skills
+     ============================================================ -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <h2 class="section-title reveal"><span class="section-num">04</span>Skills<span class="section-line"></span></h2>
+    <div class="skills__grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BREAK ROOM — embedded Snake, vanilla JS + canvas.
+     All game logic lives in script.js (SnakeGame class).
+     ============================================================ -->
+<section class="section" id="breakroom">
+  <div class="section-inner">
+    <h2 class="section-title reveal"><span class="section-num">05</span>Break Room<span class="section-line"></span></h2>
+    <p class="breakroom__blurb reveal">Recruiting is exhausting. Take 30 seconds — high score is on the line.</p>
+
+    <div class="game reveal" id="gameShell">
+      <div class="terminal__titlebar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="terminal__path">aditya@portfolio: ~/breakroom $ ./snake</span>
+        <span class="terminal__badge terminal__badge--live" id="gameStatusBadge">idle</span>
+      </div>
+
+      <div class="game__hud">
+        <div class="game__stat">score <strong id="gameScore">0</strong></div>
+        <div class="game__stat">best <strong id="gameBest">0</strong></div>
+        <div class="game__stat">speed <strong id="gameSpeed">1x</strong></div>
+        <div class="game__keys">↑←↓→ / WASD · <kbd>P</kbd> pause · <kbd>R</kbd> restart</div>
+      </div>
+
+      <div class="game__stage">
+        <canvas id="gameCanvas" width="720" height="480"></canvas>
+        <div class="game__overlay" id="gameOverlay">
+          <div class="game__overlay-title" id="overlayTitle">snake.exe</div>
+          <div class="game__overlay-sub" id="overlaySub">Eat data packets. Don't segfault into yourself.</div>
+          <button class="btn btn--primary" id="gameStartBtn">▶ run</button>
+        </div>
+      </div>
+
+      <div class="game__touch" id="gameTouchControls" aria-hidden="true">
+        <button data-dir="up">▲</button>
+        <div class="game__touch-mid">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     EXPERIENCE — vertical timeline
-     Rendered from USER_DATA.experience
+     CONTACT
      ============================================================ -->
-<section class="experience" id="experience">
-  <div class="section-inner">
-    <h2 class="section-title"><span class="section-num">02.</span> Experience</h2>
-    <div class="timeline" id="timeline">
-      <!-- Timeline entries injected by script.js -->
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     PROJECTS — filterable grid
-     Rendered from USER_DATA.projects
-     ============================================================ -->
-<section class="projects" id="projects">
-  <div class="section-inner">
-    <h2 class="section-title"><span class="section-num">03.</span> Projects</h2>
-    <div class="filters" id="filters">
-      <!-- Filter pills injected by script.js -->
-    </div>
-    <div class="project-grid" id="projectGrid">
-      <!-- Project cards injected by script.js -->
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SKILLS — categorized skill matrix
-     Rendered from USER_DATA.skills
-     ============================================================ -->
-<section class="skills" id="skills">
-  <div class="section-inner">
-    <h2 class="section-title"><span class="section-num">04.</span> Skills</h2>
-    <div class="skills__grid" id="skillsGrid">
-      <!-- Skill categories injected by script.js -->
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     CONTACT / FOOTER
-     ============================================================ -->
-<section class="contact" id="contact">
+<section class="section contact" id="contact">
   <div class="section-inner contact__inner">
-    <h2 class="section-title"><span class="section-num">05.</span> Get In Touch</h2>
-    <p class="contact__text">Always open to discussing AI engineering, systems work, or full-stack builds.</p>
-    <a class="contact__button" id="contactEmail" href="#">Say hello</a>
+    <p class="contact__eyebrow reveal">06 · what's next</p>
+    <h2 class="contact__headline reveal">Let's build something.</h2>
+    <p class="contact__text reveal">Always open to discussing AI engineering, systems work, or full-stack builds — internships and new-grad roles especially.</p>
+    <a class="btn btn--primary btn--lg magnetic reveal" id="contactEmail" href="#">Say hello</a>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="section-inner footer__inner">
     <span id="footerText"></span>
-    <span class="footer__built">Built with vanilla JS · no framework overhead</span>
+    <span class="footer__built">Hand-rolled with vanilla JS · zero frameworks, zero trackers</span>
   </div>
 </footer>
+
+<!-- ============================================================
+     COMPANION BOT — autonomous floating drone.
+     Dialogue lines live in USER_DATA.companion (script.js).
+     Motion is pure transform/rAF; never blocks page interaction.
+     ============================================================ -->
+<div class="companion" id="companion" aria-hidden="true">
+  <div class="companion__bubble" id="companionBubble"></div>
+  <div class="companion__body" id="companionBody" title="unit-07">
+    <svg viewBox="0 0 64 64" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="botShell" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b2444"/>
+          <stop offset="1" stop-color="#0b1122"/>
+        </linearGradient>
+      </defs>
+      <!-- antenna -->
+      <line x1="32" y1="15" x2="32" y2="7" stroke="rgba(148,163,200,0.5)" stroke-width="1.6"/>
+      <circle class="bot-antenna" cx="32" cy="5.5" r="2.4" fill="#38e1c8"/>
+      <!-- side fins -->
+      <rect x="7"  y="23" width="7" height="11" rx="3.5" fill="#131b33" stroke="rgba(148,163,200,0.25)"/>
+      <rect x="50" y="23" width="7" height="11" rx="3.5" fill="#131b33" stroke="rgba(148,163,200,0.25)"/>
+      <!-- body -->
+      <rect x="14" y="15" width="36" height="27" rx="13.5" fill="url(#botShell)" stroke="rgba(148,163,200,0.35)"/>
+      <!-- visor -->
+      <rect x="20" y="21" width="24" height="14" rx="7" fill="#05070d"/>
+      <circle class="bot-eye" cx="32" cy="28" r="3.6" fill="#38e1c8"/>
+      <!-- thruster glow -->
+      <ellipse class="bot-thruster" cx="32" cy="47" rx="7.5" ry="3" fill="#38e1c8"/>
+    </svg>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
